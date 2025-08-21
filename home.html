@@ -1,0 +1,338 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Library Home</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" />
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    h1, h2, h3 {
+  font-size: calc(1rem + 1vw);
+}
+
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #3e4246, #6610f2);
+      color: white;
+      padding: 80px 20px;
+      text-align: center;
+    }
+
+  section.content-section {
+  padding: 40px 15px;
+}
+
+
+    section.content-section:nth-child(even) {
+      background-color: #f8f9fa;
+    }
+
+    .feature-box {
+      padding: 30px;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      transition: transform 0.3s;
+    }
+
+    .feature-box:hover {
+      transform: translateY(-5px);
+    }
+    .navbar-brand {
+  font-size: 1.2rem;
+  word-break: break-word;
+}
+
+
+   .book-img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+
+    footer {
+      background-color: #343a40;
+      color: white;
+      padding: 20px 0;
+    }
+
+    footer a {
+      color: #ccc;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: #fff;
+    }
+
+    @media (min-width: 768px) {
+  .book-img {
+    height: 250px;
+  }
+}
+
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center" href="#">
+      <img src="{% static 'images/Logo.jpg' %}" alt="Library Logo" class="img-fluid" style="max-height: 40px; margin-right: 10px;">
+      <span class="d-none d-sm-inline text-light">Instituition Management System</span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+      aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item">
+          <a class="nav-link active" href="#"><i class="bi bi-house-door me-1"></i>Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link active" href="{% url 'about' %}"><i class="bi bi-info-circle me-1"></i>About</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#"><i class="bi bi-book-half me-1"></i>Catalog</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'usersignup' %}"><i class="bi bi-person-plus me-1"></i>Register</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'loginpage' %}"><i class="bi bi-box-arrow-in-right me-1"></i>Login</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+
+<!-- Hero Section -->
+<header class="hero">
+  <div class="container">
+    <h1 class="display-5 fw-bold">Welcome to Our Instituition-Management-System.</h1>
+    <p class="lead">Discover, borrow, and enjoy thousands of books right from your fingertips.</p>
+  </div>
+</header>
+<!-- Features Section -->
+<section class="content-section">
+  <div class="container">
+    <div class="row text-center">
+      <div class="col-md-4 mb-4" data-aos="fade-up">
+        <div class="feature-box">
+          <h4>Search Books</h4>
+          <img src="https://images.unsplash.com/photo-1524985069026-dd778a71c7b4" class="book-img" alt="Search Books">
+          <p class="mt-3">Find books by title, author, or genre with our powerful search tool.</p>
+        </div>
+      </div>
+      <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="200">
+        <div class="feature-box">
+          <h4>Your Shelf</h4>
+          <img src="https://images.unsplash.com/photo-1544717305-2782549b5136" class="book-img" alt="Your Shelf">
+          <p class="mt-3">Track your borrowed books, due dates, and reading history easily.</p>
+        </div>
+      </div>
+      <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="400">
+        <div class="feature-box">
+          <h4>Events & News</h4>
+          <img src="https://images.unsplash.com/photo-1519337265831-281ec6cc8514" class="book-img" alt="Events">
+          <p class="mt-3">Stay updated with events, reading clubs, and library announcements.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Popular Books -->
+<section class="content-section bg-light">
+  <div class="container text-center">
+    <h3 class="mb-5">📖 Popular Books in Our Library</h3>
+    <div class="row">
+      <div class="col-12 col-sm-6 col-md-4 col-lg-3 mb-4">
+        <img src="https://covers.openlibrary.org/b/id/8228691-L.jpg" class="book-img" alt="Book 1">
+        <p class="mt-2">The Great Gatsby</p>
+      </div>
+      <div class="col-md-3 mb-4" data-aos="zoom-in" data-aos-delay="150">
+        <img src="https://covers.openlibrary.org/b/id/8311996-L.jpg" class="book-img" alt="Book 2">
+        <p class="mt-2">1984 by George Orwell</p>
+      </div>
+      <div class="col-md-3 mb-4" data-aos="zoom-in" data-aos-delay="300">
+        <img src="https://covers.openlibrary.org/b/id/8231856-L.jpg" class="book-img" alt="Book 3">
+        <p class="mt-2">To Kill a Mockingbird</p>
+      </div>
+      <div class="col-md-3 mb-4" data-aos="zoom-in" data-aos-delay="450">
+        <img src="https://covers.openlibrary.org/b/id/8168691-L.jpg" class="book-img" alt="Book 4">
+        <p class="mt-2">Pride and Prejudice</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Call to Action -->
+<section class="content-section">
+  <div class="container text-center" data-aos="fade-up">
+    <h3>📚 Join Our Library Today!</h3>
+    <p class="mb-4">Access thousands of books, events, and more with just one click.</p>
+    <a href="{% url 'usersignup' %}" class="btn btn-primary btn-lg">Register Now</a>
+  </div>
+</section>
+
+<section class="content-section bg-light">
+  <div class="container" data-aos="fade-up">
+    <h3 class="text-center mb-4">📅 Upcoming Events</h3>
+    <div class="row">
+      <div class="col-md-4 mb-4">
+        <div class="feature-box">
+          <h5>Book Reading: Classic Tales</h5>
+          <p>Date: June 20, 2025</p>
+          <p>Join us for a community reading of timeless classics.</p>
+        </div>
+      </div>
+
+      <div class="col-md-4 mb-4">
+        <div class="feature-box">
+          <h5>Children's Story Hour</h5>
+          <p>Date: June 25, 2025</p>
+          <p>Interactive storytelling for children aged 5-10.</p>
+        </div>
+      </div>
+      <div class="col-md-4 mb-4">
+        <div class="feature-box">
+          <h5>Author Meet & Greet</h5>
+          <p>Date: July 5, 2025</p>
+          <p>Meet local authors and get your books signed!</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="content-section">
+  <div class="container text-center" data-aos="fade-up">
+    <h3>🏆 Top Rated Books</h3>
+    <div class="row">
+      <div class="col-md-3 mb-4">
+        <img src="https://covers.openlibrary.org/b/id/8225631-L.jpg" class="book-img" alt="Fiction">
+        <p class="mt-2"><strong>Fiction:</strong> The Night Circus</p>
+      </div>
+      <div class="col-md-3 mb-4">
+        <img src="https://covers.openlibrary.org/b/id/8319783-L.jpg" class="book-img" alt="Science">
+        <p class="mt-2"><strong>Science:</strong> Brief History of Time</p>
+      </div>
+      <div class="col-md-3 mb-4">
+        <img src="https://covers.openlibrary.org/b/id/8362481-L.jpg" class="book-img" alt="Self Help">
+        <p class="mt-2"><strong>Self-Help:</strong> The Power of Now</p>
+      </div>
+      <div class="col-md-3 mb-4">
+        <img src="https://covers.openlibrary.org/b/id/8371470-L.jpg" class="book-img" alt="Biography">
+        <p class="mt-2"><strong>Biography:</strong> Steve Jobs by Walter Isaacson</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="content-section bg-light">
+  <div class="container text-center" data-aos="fade-up">
+    <h3>🧑‍🏫 Meet Our Librarians</h3>
+    <div class="row">
+      <div class="col-md-4 mb-4">
+        <img src="https://randomuser.me/api/portraits/women/44.jpg" class="rounded-circle mb-2" width="120" height="120" alt="Librarian">
+        <p><strong>Anna Mathews</strong><br>Head Librarian</p>
+      </div>
+      <div class="col-md-4 mb-4">
+        <img src="https://randomuser.me/api/portraits/men/52.jpg" class="rounded-circle mb-2" width="120" height="120" alt="Librarian">
+        <p><strong>Ravi Kumar</strong><br>Assistant Librarian</p>
+      </div>
+      <div class="col-md-4 mb-4">
+        <img src="https://randomuser.me/api/portraits/women/65.jpg" class="rounded-circle mb-2" width="120" height="120" alt="Librarian">
+        <p><strong>Sara Paul</strong><br>Children's Section</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="content-section">
+  <div class="container" data-aos="fade-up">
+    <h3 class="text-center mb-4">📢 What Our Readers Say</h3>
+    <div class="row">
+      <div class="col-md-6 mb-3">
+        <div class="p-3 bg-white shadow-sm rounded">
+          <p>“This library helped me fall back in love with reading. The collection is amazing!”</p>
+          <p class="text-muted text-end">– Aisha R.</p>
+        </div>
+      </div>
+      <div class="col-md-6 mb-3">
+        <div class="p-3 bg-white shadow-sm rounded">
+          <p>“Great events and helpful librarians. My kids love the children’s story hour!”</p>
+          <p class="text-muted text-end">– John M.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="content-section bg-light">
+  <div class="container text-center" data-aos="fade-up">
+    <h3>📸 Our Library in Pictures</h3>
+    <div class="row">
+      <div class="col-md-4 mb-4">
+        <img src="https://images.unsplash.com/photo-1584954264784-e83dca4389a1" class="book-img" alt="Interior">
+      </div>
+      <div class="col-md-4 mb-4">
+        <img src="https://images.unsplash.com/photo-1513128034602-7814ccaddd4e" class="book-img" alt="Reading Corner">
+      </div>
+      <div class="col-md-4 mb-4">
+        <img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66" class="book-img" alt="Study Area">
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- Footer -->
+<footer class="text-center mt-auto">
+  <div class="container">
+    <p>&copy; 2025 Library Management System. All rights reserved.</p>
+    <div>
+      <a href="#">Privacy Policy</a> |
+      <a href="#">Terms of Use</a> |
+      <a href="#">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script>
+  AOS.init();
+</script>
+</body>
+</html>

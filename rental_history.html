@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<main style="padding: 2rem; max-width: 1000px; margin: 0 auto;">
+  <h2>📜 Rental History</h2>
+
+  {% if rentals %}
+    <div class="table-responsive">
+<form method="get" action="" style="margin-bottom: 1.5rem;">
+  <div style="display: flex; gap: 0.5rem;">
+    <input
+      type="text"
+      name="q"
+      value="{{ request.GET.q }}"
+      placeholder="Search by book name..."
+      style="flex: 1; padding: 0.5rem; border: 1px solid #ccc; border-radius: 4px;"
+    />
+    <button type="submit" style="padding: 0.5rem 1rem; background: #0077cc; color: white; border: none; border-radius: 4px; cursor: pointer;">
+      Search
+    </button>
+  </div>
+</form>
+
+
+
+
+
+      <table class="table table-bordered table-hover">
+        <thead class="table-dark">
+          <tr>
+            <th>Book</th>
+            <th>Rental Date</th>
+            <th>Due Date</th>
+            <th>Return Date</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for rental in rentals %}
+            <tr>
+              <td>{{ rental.book.book_name }}</td>
+              <td>{{ rental.rental_date|date:"M d, Y H:i" }}</td>
+              <td>{{ rental.due_date|date:"M d, Y H:i" }}</td>
+              <td>
+                {% if rental.return_date %}
+                  {{ rental.return_date|date:"M d, Y H:i" }}
+                {% else %}
+                  —
+                {% endif %}
+              </td>
+              <td>
+  {% if rental.is_lost %}
+    📕 Lost Book
+  {% elif rental.is_returned %}
+    ✅ Returned
+  {% elif rental.due_date < now %}
+    ❌ Overdue
+  {% else %}
+    🔄 Pending
+  {% endif %}
+</td>
+
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p>You have no rental history yet.</p>
+  {% endif %}
+</main>
+{% endblock %}

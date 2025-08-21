@@ -1,0 +1,173 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>User Purchase History | Admin</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    main {
+      flex: 1;
+    }
+
+    footer {
+      background-color: #343a40;
+      color: white;
+      padding: 20px 0;
+      text-align: center;
+    }
+
+    footer a {
+      color: #ccc;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<!-- Navbar -->
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center" href="#">
+    <img src="{% static 'images/Logo.jpg' %}" alt="Library Logo" class="me-2 img-fluid" style="max-height: 40px;">
+  <span>Library-System</span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+      aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item">
+    <a class="nav-link" href="{% url 'adminhome' %}">
+      <i class="fas fa-home me-1"></i> Home
+    </a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="{% url 'add_books' %}">
+      <i class="fas fa-plus me-1"></i> Add Books
+    </a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="{% url 'view_books' %}">
+      <i class="fas fa-book me-1"></i> View Books
+    </a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="{% url 'view_users' %}">
+      <i class="fas fa-users me-1"></i> View Users
+    </a>
+  </li>
+  
+  <li class="nav-item">
+    <a class="nav-link" href="{% url 'admin_view_rentals' %}">
+      <i class="fas fa-book-open me-1"></i> User Rental History
+    </a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="{% url 'notification' %}">
+      <i class="fas fa-bell me-1"></i> Notification
+      {% if overdue_count > 0 %}
+        <span class="badge bg-danger">{{ overdue_count }}</span>
+      {% endif %}
+    </a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="{% url 'approval_list' %}">
+      <i class="fas fa-user-check me-1"></i> Approvals
+      {% if pending_users_count > 0 %}
+        <span class="badge bg-danger">{{ pending_users_count }}</span>
+      {% endif %}
+    </a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link text-danger" href="{% url 'loginpage' %}">
+      <i class="fas fa-sign-out-alt me-1"></i> Logout
+    </a>
+  </li>
+</ul>
+
+    </div>
+  </div>
+</nav>
+
+
+
+<!-- Main Content -->
+<!-- Main Content -->
+<main class="container my-5">
+  <h2 class="mb-4">All User Purchase History</h2>
+
+  <!-- Search Bar -->
+  <form method="GET" class="mb-4">
+    <div class="input-group">
+      <input type="text" name="q" class="form-control" placeholder="Search by Book Name or Publisher" value="{{ query }}">
+      <button class="btn btn-primary" type="submit">Search</button>
+    </div>
+  </form>
+
+  {% if purchases %}
+    <div class="table-responsive">
+      <table class="table table-bordered table-hover align-middle">
+        <thead class="table-dark">
+          <tr>
+                        <th>Name</th>
+
+            <th>User Email</th>
+            <th>Book Name</th>
+            <th>Quantity</th>
+            <th>Purchase Date</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for purchase in purchases %}
+          <tr>
+                        <td>{{ purchase.user.username }}</td>
+
+            <td>{{ purchase.user.email }}</td>
+            <td>{{ purchase.book.book_name }}</td>
+            <td>{{ purchase.quantity }}</td>
+            <td>{{ purchase.purchase_date }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p class="text-muted">No purchase records found.</p>
+  {% endif %}
+</main>
+
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <p class="mb-1">&copy; 2025 Library Management System</p>
+    <small>
+      <a href="#">Privacy Policy</a> |
+      <a href="#">Terms of Service</a> |
+      <a href="#">Help</a>
+    </small>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

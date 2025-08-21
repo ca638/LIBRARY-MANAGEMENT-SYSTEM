@@ -1,0 +1,196 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Add Book</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" />
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+    }
+
+    main {
+      min-height: calc(100vh - 140px); /* 100vh minus header + footer */
+      padding-top: 40px;
+      padding-bottom: 40px;
+    }
+
+    footer {
+      background-color: #343a40;
+      color: white;
+      text-align: center;
+      padding: 20px 0;
+    }
+
+    footer a {
+      color: #ccc;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: white;
+    }
+
+    .navbar-brand img {
+      height: 40px;
+      width: auto;
+    }
+
+    @media (max-width: 576px) {
+      h3 {
+        font-size: 1.5rem;
+      }
+
+      label, input {
+        font-size: 0.9rem;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .navbar-brand img {
+        height: 30px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Responsive Navbar -->
+<nav c<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center" href="#">
+      <img src="{% static 'images/Logo.jpg' %}" alt="Library Logo" class="me-2">
+      <span>Library-System</span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+      aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="{% url 'adminhome' %}">
+      <i class="fas fa-home me-1"></i> Home
+    </a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="{% url 'view_books' %}">
+      <i class="fas fa-book me-1"></i> View Books
+    </a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="{% url 'view_users' %}">
+      <i class="fas fa-users me-1"></i> View Users
+    </a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="{% url 'admin_user_history' %}">
+      <i class="fas fa-shopping-bag me-1"></i> User Purchase History
+    </a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="{% url 'admin_view_rentals' %}">
+      <i class="fas fa-book-open me-1"></i> User Rental History
+    </a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="{% url 'notification' %}">
+      <i class="fas fa-bell me-1"></i> Notification
+      {% if overdue_count > 0 %}
+        <span class="badge bg-danger">{{ overdue_count }}</span>
+      {% endif %}
+    </a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="{% url 'approval_list' %}">
+      <i class="fas fa-user-check me-1"></i> Approvals
+      {% if pending_users_count > 0 %}
+        <span class="badge bg-danger">{{ pending_users_count }}</span>
+      {% endif %}
+    </a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link text-danger" href="{% url 'loginpage' %}">
+      <i class="fas fa-sign-out-alt me-1"></i> Logout
+    </a>
+  </li>
+</ul>
+
+    </div>
+  </div>
+</nav>
+
+<!-- Main Content -->
+<main class="container d-flex justify-content-center align-items-center">
+  <div class="card shadow-lg w-100" style="max-width: 600px; background-color: #f8f9fa; border-radius: 12px;">
+    <div class="card-body p-4">
+      <h3 class="card-title text-center mb-4 text-primary">Add Book</h3>
+
+      {% if messages %}
+        {% for message in messages %}
+          <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+
+      <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div class="mb-3">
+          <label for="book_name" class="form-label">Book Name</label>
+          <input type="text" name="book_name" id="book_name" class="form-control" required>
+        </div>
+        <div class="mb-3">
+          <label for="author_name" class="form-label">Author Name</label>
+          <input type="text" name="author_name" id="author_name" class="form-control" required>
+        </div>
+        <div class="mb-3">
+          <label for="publisher_id" class="form-label">Publisher ID</label>
+          <input type="text" name="publisher_id" id="publisher_id" class="form-control" required>
+        </div>
+        <div class="mb-3">
+          <label for="book_id" class="form-label">Book ID</label>
+          <input type="text" name="book_id" id="book_id" class="form-control" required>
+        </div>
+        <div class="mb-3">
+          <label for="price" class="form-label">Price</label>
+          <input type="number" name="price" id="price" step="0.01" class="form-control" required>
+        </div>
+        <div class="mb-3">
+          <label for="stock" class="form-label">Stock</label>
+          <input type="number" name="stock" id="stock" class="form-control" required min="1">
+        </div>
+        <div class="mb-3">
+          <label for="image" class="form-label">Book Image</label>
+          <input type="file" name="image" id="image" class="form-control">
+        </div>
+        <div class="text-center">
+          <button type="submit" class="btn btn-primary w-100">Add Book</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</main>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <p class="mb-1">&copy; 2025 Library Management System</p>
+    <small>
+      <a href="#">Privacy Policy</a> |
+      <a href="#">Terms of Service</a> |
+      <a href="#">Help</a>
+    </small>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

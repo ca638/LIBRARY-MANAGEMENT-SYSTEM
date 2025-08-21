@@ -1,0 +1,236 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin View Rentals</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f5f7fa;
+      color: #333;
+      display: flex;
+      flex-direction: column;
+    }
+
+    main {
+      flex: 1;
+    }
+
+    .table-container {
+      overflow-x: auto;
+      padding: 20px;
+    }
+
+    table {
+      width: 100%;
+      min-width: 600px;
+      border-collapse: collapse;
+      background-color: #fff;
+      margin: 0 auto;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    }
+
+    th, td {
+      padding: 12px 16px;
+      border: 1px solid #ddd;
+      text-align: center;
+    }
+
+    thead {
+      background-color: rgb(18, 19, 20);
+      color: #fff;
+    }
+
+    tbody tr:nth-child(even) {
+      background-color: #f9f9f9;
+    }
+
+    tbody tr:hover {
+      background-color: #f1f1f1;
+    }
+
+    footer {
+      background-color: #343a40;
+      color: white;
+      padding: 20px 0;
+      text-align: center;
+    }
+
+    .footer-nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-bottom: 10px;
+    }
+
+    .footer-nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 16px;
+      transition: color 0.3s ease;
+    }
+
+    .footer-nav a:hover {
+      color: #ffc107;
+      text-decoration: underline;
+    }
+
+    @media (max-width: 600px) {
+      .footer-nav {
+        flex-direction: column;
+        align-items: center;
+      }
+      .footer-nav a {
+        padding: 8px 0;
+        font-size: 15px;
+      }
+      footer {
+        padding: 15px 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center" href="#">
+      <img src="{% static 'images/Logo.jpg' %}" alt="Library Logo" class="img-fluid me-2" style="max-height: 40px; border-radius: 10%;">
+      <span>Library Admin</span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+      aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'adminhome' %}">
+            <i class="fas fa-home me-1"></i> Home
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'add_books' %}">
+            <i class="fas fa-plus me-1"></i> Add Books
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'view_books' %}">
+            <i class="fas fa-book me-1"></i> View Books
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'view_users' %}">
+            <i class="fas fa-users me-1"></i> View Users
+          </a>
+        </li>
+        
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'notification' %}">
+            <i class="fas fa-bell me-1"></i> Notification
+            {% if overdue_count > 0 %}
+              <span class="badge bg-danger">{{ overdue_count }}</span>
+            {% endif %}
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'approval_list' %}">
+            <i class="fas fa-user-check me-1"></i> Approvals
+            {% if pending_users_count > 0 %}
+              <span class="badge bg-danger">{{ pending_users_count }}</span>
+            {% endif %}
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link text-danger" href="{% url 'loginpage' %}">
+            <i class="fas fa-sign-out-alt me-1"></i> Logout
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Main Content -->
+<main>
+  <form method="get" action="{% url 'admin_view_rentals' %}" class="bg-white p-3 text-center border-bottom">
+    <label for="status">Filter by status:</label>
+    <select name="status" id="status" onchange="this.form.submit()" class="ms-2">
+      <option value="all" {% if status_filter == 'all' %}selected{% endif %}>All</option>
+      <option value="returned" {% if status_filter == 'returned' %}selected{% endif %}>Returned</option>
+      <option value="pending" {% if status_filter == 'pending' %}selected{% endif %}>Pending</option>
+      <option value="lost" {% if status_filter == 'lost' %}selected{% endif %}>Lost</option>
+    </select>
+  </form>
+
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>User</th>
+          <th>Book</th>
+          <th>Rental Date</th>
+          <th>Due Date</th>
+          <th>Return Date</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for rental in rentals %}
+        <tr>
+          <td>{{ rental.user.username }}</td>
+          <td>{{ rental.book.book_name }}</td>
+          <td>{{ rental.rental_date|date:"Y-m-d H:i" }}</td>
+          <td>{{ rental.due_date|date:"Y-m-d H:i" }}</td>
+          <td>
+            {% if rental.status_display == "Lost" %}
+              <span style="color: #b30000;">—</span>
+            {% elif rental.return_date %}
+              {{ rental.return_date|date:"Y-m-d H:i" }}
+            {% else %}
+              —
+            {% endif %}
+          </td>
+          <td>
+            {% if rental.status_display == "Lost" %}
+              <span style="color: #b30000; font-weight: bold;">Lost</span>
+            {% elif rental.status_display == "Returned" %}
+              <span style="color: green; font-weight: bold;">Returned</span>
+            {% elif rental.status_display == "Overdue" %}
+              <span style="color: red; font-weight: bold;">Overdue</span>
+            {% else %}
+              <span style="color: orange; font-weight: bold;">Pending</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</main>
+
+<!-- Footer -->
+<footer>
+  <nav class="footer-nav">
+    <a href="{% url 'adminhome' %}"><i class="fas fa-chart-line me-1"></i> Dashboard</a>
+    <a href="{% url 'adminhome' %}"><i class="fas fa-home me-1"></i> Home</a>
+    <a href="#"><i class="fas fa-book me-1"></i> Books</a>
+    <a href="{% url 'loginpage' %}"><i class="fas fa-sign-out-alt me-1"></i> Logout</a>
+  </nav>
+  <p>&copy; 2025 Library System Admin</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

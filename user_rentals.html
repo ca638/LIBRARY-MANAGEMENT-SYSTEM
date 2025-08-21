@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>User Rentals</title>
+  <style>
+    /* Reset */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      background: #f4f6f8;
+      color: #333;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Navbar */
+    nav {
+      background-color: rgb(30, 33, 36);
+      color: white;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    nav .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      padding: 0.3rem 0.6rem;
+      border-radius: 4px;
+      transition: background 0.3s ease;
+    }
+
+    nav ul li a:hover {
+      background-color: #005fa3;
+    }
+
+    /* Container for content */
+    main {
+      flex-grow: 1;
+      padding: 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+      width: 90%;
+    }
+
+    h2 {
+      margin-bottom: 1rem;
+      color: #004d99;
+      border-bottom: 2px solid #0077cc;
+      padding-bottom: 0.3rem;
+    }
+
+    /* Messages */
+    .messages {
+      margin-bottom: 1rem;
+    }
+    .message {
+      padding: 0.8rem 1rem;
+      border-radius: 4px;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+    }
+    .message.success {
+      background-color: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+    .message.error {
+      background-color: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+    }
+    .message.warning {
+      background-color: #fff3cd;
+      color: #856404;
+      border: 1px solid #ffeeba;
+    }
+    .message.info {
+      background-color: #d1ecf1;
+      color: #0c5460;
+      border: 1px solid #bee5eb;
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 3rem;
+      background: white;
+      box-shadow: 0 2px 5px rgb(0 0 0 / 0.1);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    th, td {
+      padding: 0.75rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid #ddd;
+      font-size: 0.95rem;
+      vertical-align: middle;
+    }
+
+    th {
+      background-color: rgb(36, 37, 39);
+      color: white;
+      font-weight: 600;
+    }
+
+    tr:hover:not(:last-child) {
+      background-color: #f1faff;
+    }
+
+    /* Buttons inside table */
+    button {
+      background-color: #0077cc;
+      color: white;
+      border: none;
+      padding: 0.4rem 0.8rem;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #005fa3;
+    }
+
+    input[type="number"] {
+      width: 60px;
+      padding: 0.2rem 0.4rem;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      nav ul {
+        flex-direction: column;
+        width: 100%;
+        margin-top: 0.5rem;
+      }
+      nav ul li {
+        margin-bottom: 0.4rem;
+      }
+      th, td {
+        padding: 0.5rem 0.6rem;
+        font-size: 0.85rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      table, thead, tbody, th, td, tr {
+        display: block;
+      }
+
+      thead tr {
+        position: absolute;
+        top: -9999px;
+        left: -9999px;
+      }
+
+      tr {
+        margin-bottom: 1rem;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        padding: 0.75rem 1rem;
+        background: white;
+      }
+
+      td {
+        border: none;
+        padding-left: 50%;
+        position: relative;
+        text-align: left;
+        font-size: 0.9rem;
+      }
+
+      td:before {
+        position: absolute;
+        left: 1rem;
+        top: 0.75rem;
+        white-space: nowrap;
+        font-weight: 600;
+        color: #0077cc;
+      }
+
+      /* Labels for each column in Active Rentals */
+      td:nth-of-type(1):before { content: "Book"; }
+      td:nth-of-type(2):before { content: "Rental Date"; }
+      td:nth-of-type(3):before { content: "Due Date"; }
+      td:nth-of-type(4):before { content: "Status"; }
+      td:nth-of-type(5):before { content: "Fine"; }
+      td:nth-of-type(6):before { content: "Action"; }
+    }
+
+    /* Footer */
+    footer {
+      background-color: rgb(61, 63, 65);
+      color: white;
+      text-align: center;
+      padding: 1rem;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">My Library</div>
+    <ul>
+      <li><a href="{% url 'userhome' %}">Home</a></li>
+      <li>
+  <a href="{% url 'myactiverentals' %}">
+    My Active Rentals
+    {% if active_rental_count > 0 %}
+      <span style="background: red; color: white; padding: 2px 6px; border-radius: 10px; font-size: 0.8rem;">
+        {{ active_rental_count }}
+      </span>
+    {% endif %}
+  </a>
+</li>
+
+      <li><a href="#">Books</a></li>
+      <li><a href="#">Logout</a></li>
+    </ul>
+  </nav>
+
+  <main>
+
+ 
+
+    <h2>📖 Available Books for Rent & Your Active Rentals</h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Book</th>
+          <th>Author</th>
+          <th>Rental Date</th>
+          <th>Due Date</th>
+          <th>Status</th>
+          <th>Fine</th>
+          <th>Stock</th>
+          <th>Rent (Days)</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {# First, list active rentals #}
+        {% for rental in active_rentals %}
+<tr>
+  <td>{{ rental.book.book_name }}</td>
+  <td>{{ rental.book.publisher }}</td>
+  <td>{{ rental.rental_date|date:"M d, Y H:i" }}</td>
+  <td>{{ rental.due_date|date:"M d, Y H:i" }}</td>
+  <td>
+    {% if rental.temp_is_overdue %}
+      <span style="color: red; font-weight: 600;">Overdue</span>
+    {% else %}
+      On Time
+    {% endif %}
+  </td>
+  <td>
+    {% if rental.temp_is_overdue %}
+      ${{ rental.temp_fine_amount }}
+    {% else %}
+      $0
+    {% endif %}
+  </td>
+  <td>{{ rental.book.stock }}</td>
+  <td>—</td>
+  <td style="display: flex; gap: 0.3rem;">
+    <form method="post" style="margin: 0;">
+      {% csrf_token %}
+      <input type="hidden" name="return_rental_id" value="{{ rental.id }}">
+      <button type="submit">Return</button>
+    </form>
+    {% comment %} <a href="{% url 'report_lost_book' rental.id %}" class="btn btn-sm btn-outline-danger" style="margin-left: 4px;">
+      Report Lost
+    </a> {% endcomment %}
+  </td>
+</tr>
+{% endfor %}
+
+
+        {# Then, list available books #}
+        {% for book in available_books %}
+          <tr>
+            <td>{{ book.book_name }}</td>
+            <td>{{ book.author }}</td>
+            <td>—</td>
+            <td>—</td>
+            <td>—</td>
+            <td>—</td>
+            <td>{{ book.stock }}</td>
+            <td>
+              <form method="post" style="display: flex; align-items: center; gap: 0.3rem; margin: 0;">
+                {% csrf_token %}
+                <input type="hidden" name="rent_book_id" value="{{ book.id }}">
+                <input
+                  type="number"
+                  name="rental_days"
+                  value="7"
+                  min="1"
+                  max="30"
+                  required
+                  aria-label="Days to rent"
+                />
+            </td>
+            <td>
+                <button type="submit">Rent</button>
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+  </main>
+
+  <footer>
+    &copy; 2025 My Library. All rights reserved.
+  </footer>
+
+</body>
+</html>

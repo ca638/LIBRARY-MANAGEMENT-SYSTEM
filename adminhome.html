@@ -1,0 +1,240 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin-Home</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    main {
+      flex: 1;
+    }
+
+    footer {
+      background-color: #343a40;
+      color: white;
+      padding: 15px 0;
+      text-align: center;
+    }
+
+    footer a {
+      color: #ccc;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: white;
+    }
+
+    .dashboard-card {
+      border-left: 5px solid #0d6efd;
+      background: #f8f9fa;
+      box-shadow: 0 0 10px rgba(0,0,0,0.05);
+      transition: 0.3s;
+    }
+
+    .dashboard-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .navbar-brand img {
+      height: 40px;
+      width: auto;
+    }
+
+    @media (max-width: 576px) {
+      .navbar-brand img {
+        height: 30px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center" href="#">
+      <img src="{% static 'images/Logo.jpg' %}" alt="Library Logo" class="me-2">
+      <span>Library-System</span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+      aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="{% url 'add_books' %}">
+      <i class="fas fa-plus me-1"></i> Add Books
+    </a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="{% url 'view_books' %}">
+      <i class="fas fa-book me-1"></i> View Books
+    </a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="{% url 'view_users' %}">
+      <i class="fas fa-users me-1"></i> View Users
+    </a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="{% url 'admin_user_history' %}">
+      <i class="fas fa-shopping-bag me-1"></i> User Purchase History
+    </a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="{% url 'admin_view_rentals' %}">
+      <i class="fas fa-book-open me-1"></i> User Rental History
+    </a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="{% url 'notification' %}">
+      <i class="fas fa-bell me-1"></i> Notification
+      {% if overdue_count > 0 %}
+        <span class="badge bg-danger">{{ overdue_count }}</span>
+      {% endif %}
+    </a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="{% url 'approval_list' %}">
+      <i class="fas fa-user-check me-1"></i> Approvals
+      {% if pending_users_count > 0 %}
+        <span class="badge bg-danger">{{ pending_users_count }}</span>
+      {% endif %}
+    </a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link text-danger" href="{% url 'loginpage' %}">
+      <i class="fas fa-sign-out-alt me-1"></i> Logout
+    </a>
+  </li>
+</ul>
+
+    </div>
+  </div>
+</nav>
+
+<!-- Main Content -->
+<main class="container my-5">
+  <h3 class="mb-4">Admin Dashboard</h3>
+  <h3 class="mb-4">Admin Tips!</h3>
+
+  <div class="row mb-4">
+    <div class="col-md-3">
+      <div class="p-3 dashboard-card rounded">
+        <h6>System Maintenance</h6>
+        <p>Update book categories or system settings. Perform backups of book and user data. Manage system uptime and bug reporting (if self-hosted).</p>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="p-3 dashboard-card rounded">
+        <h6>Help & Support</h6>
+        <p>Provide a help section or FAQ for common user issues. Respond to queries raised by users (optional manual or chatbot system).</p>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="p-3 dashboard-card rounded">
+        <h6>Reports & Logs</h6>
+        <p>Generate monthly/weekly reports on rentals, returns, purchases. Maintain logs of user activity and system usage (advanced).</p>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="p-3 dashboard-card rounded">
+        <h6>Security & Access Control</h6>
+        <p>Restrict access to admin-only functionalities. Enforce login sessions and authentication. Protect all forms using CSRF tokens.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Responsibilities Section -->
+  <div class="container my-5">
+    <div class="card shadow-sm">
+      <div class="card-header bg-secondary text-white">
+        <h5 class="mb-0">Admin Duties & Responsibilities</h5>
+      </div>
+      <div class="card-body">
+        <ul class="list-group list-group-flush">
+          <li class="list-group-item"><strong>📚 Book Management:</strong> Add, view, edit, and delete books with complete details.</li>
+          <li class="list-group-item"><strong>👥 User Management:</strong> Approve/disapprove new users and manage user profiles.</li>
+          <li class="list-group-item"><strong>🛒 Transaction Monitoring:</strong> View user purchase and rental history.</li>
+          <li class="list-group-item"><strong>⏰ Overdue Notifications:</strong> Alert users about overdue books and send reminders.</li>
+          <li class="list-group-item"><strong>📊 Dashboard Overview:</strong> Monitor total books, users, rentals, and pending approvals.</li>
+          <li class="list-group-item"><strong>🔐 Access Control:</strong> Restrict sensitive actions to admin only with proper session control.</li>
+          <li class="list-group-item"><strong>🚪 Session Handling:</strong> Secure login/logout and CSRF protection for all actions.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Approval Table -->
+  <div class="card shadow-sm">
+    <div class="card-header bg-primary text-white">
+      <h5 class="mb-0">Library-Management-System</h5>
+    </div>
+    <div class="card-body">
+      {% if users %}
+      <div class="table-responsive">
+        <table class="table table-bordered align-middle">
+          <thead class="table-light">
+            <tr>
+              <th>Username</th>
+              <th>Email</th>
+              <th>Approve</th>
+              <th>Disapprove</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for u in users %}
+            <tr>
+              <td>{{ u.username }}</td>
+              <td>{{ u.email }}</td>
+              <td>
+                <form action="{% url 'approve_user' u.id %}" method="POST" class="d-flex flex-column align-items-center">
+                  {% csrf_token %}
+                  <input type="password" name="password" placeholder="Set Password" required class="form-control mb-2" />
+                  <button type="submit" class="btn btn-success btn-sm">Approve</button>
+                </form>
+              </td>
+              <td>
+                <a href="{% url 'disapprove_user' u.id %}" class="btn btn-danger btn-sm">Disapprove</a>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+        <!-- <p class="text-muted">No users pending approval.</p> -->
+      {% endif %}
+    </div>
+  </div>
+</main>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <p class="mb-1">&copy; 2025 Library Management System</p>
+    <small>
+      <a href="#">Privacy Policy</a> |
+      <a href="#">Terms of Service</a> |
+      <a href="#">Help</a>
+    </small>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

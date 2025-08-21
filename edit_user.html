@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Edit User</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+<body>
+  <div class="container mt-5">
+    <h2>Edit Profile</h2>
+    {% if messages %}
+      {% for message in messages %}
+        <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+    <form method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+
+      <div class="mb-3">
+        <label>First Name</label>
+        <input type="text" name="fname" class="form-control" value="{{ user_profile.user.first_name }}" required>
+      </div>
+
+      <div class="mb-3">
+        <label>Last Name</label>
+        <input type="text" name="lname" class="form-control" value="{{ user_profile.user.last_name }}" required>
+      </div>
+
+      <div class="mb-3">
+        <label>Username</label>
+        <input type="text" name="uname" class="form-control" value="{{ user_profile.user.username }}" required>
+      </div>
+
+      <div class="mb-3">
+        <label>Email</label>
+        <input type="email" name="email" class="form-control" value="{{ user_profile.user.email }}" required>
+      </div>
+
+      <div class="mb-3">
+        <label>Age</label>
+        <input type="number" name="age" class="form-control" value="{{ user_profile.age }}" required>
+      </div>
+
+      <div class="mb-3">
+        <label>Phone</label>
+        <input type="text" name="phone" class="form-control" value="{{ user_profile.phone_number }}" required>
+      </div>
+
+      <div class="mb-3">
+        <label>Address</label>
+        <textarea name="address" class="form-control" required>{{ user_profile.address }}</textarea>
+      </div>
+
+      <div class="mb-3">
+        <label>Profile Image</label><br>
+        {% if user_profile.image %}
+          <img src="{{ user_profile.image.url }}" height="100" class="mb-2"><br>
+        {% endif %}
+        <input type="file" name="image" class="form-control">
+      </div>
+
+      <button type="submit" class="btn btn-primary">Update</button>
+    </form>
+  </div>
+</body>
+</html>

@@ -1,0 +1,198 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Registered Users</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    main {
+      flex: 1;
+    }
+
+    .user-img {
+      width: 60px;
+      height: 60px;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    .navbar-brand img {
+      height: 40px;
+      width: auto;
+    }
+
+    @media (max-width: 768px) {
+      td, th {
+        font-size: 0.85rem;
+      }
+
+      h2 {
+        font-size: 1.5rem;
+      }
+
+      .navbar-brand img {
+        height: 30px;
+      }
+    }
+
+    footer {
+      background-color: #343a40;
+      color: white;
+      text-align: center;
+      padding: 10px 0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  {% load static %}
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center" href="#">
+      <img src="{% static 'images/Logo.jpg' %}" alt="Library Logo" class="me-2">
+      <span>Library-System</span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+      aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+  <li class="nav-item">
+
+
+    <li class="nav-item">
+    <a class="nav-link" href="{% url 'adminhome' %}">
+      <i class="fas fa-home me-1"></i> Home
+    </a>
+  </li>
+    <a class="nav-link" href="{% url 'add_books' %}">
+      <i class="fas fa-plus me-1"></i> Add Books
+    </a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="{% url 'view_books' %}">
+      <i class="fas fa-book me-1"></i> View Books
+    </a>
+  </li>
+  
+  <li class="nav-item">
+    <a class="nav-link" href="{% url 'admin_user_history' %}">
+      <i class="fas fa-shopping-bag me-1"></i> User Purchase History
+    </a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="{% url 'admin_view_rentals' %}">
+      <i class="fas fa-book-open me-1"></i> User Rental History
+    </a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="{% url 'notification' %}">
+      <i class="fas fa-bell me-1"></i> Notification
+      {% if overdue_count > 0 %}
+        <span class="badge bg-danger">{{ overdue_count }}</span>
+      {% endif %}
+    </a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="{% url 'approval_list' %}">
+      <i class="fas fa-user-check me-1"></i> Approvals
+      {% if pending_users_count > 0 %}
+        <span class="badge bg-danger">{{ pending_users_count }}</span>
+      {% endif %}
+    </a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link text-danger" href="{% url 'loginpage' %}">
+      <i class="fas fa-sign-out-alt me-1"></i> Logout
+    </a>
+  </li>
+</ul>
+
+    </div>
+  </div>
+</nav>
+
+  <!-- Main Content -->
+  <main class="container my-5">
+    <h2 class="text-center mb-4">Registered Users</h2>
+
+    {% if messages %}
+      {% for message in messages %}
+        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+          {{ message }}
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+      {% endfor %}
+    {% endif %}
+
+    <div class="table-responsive">
+      <table class="table table-bordered table-hover align-middle text-center">
+        <thead class="table-dark">
+          <tr>
+            <th>Image</th>
+            <th>Username</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Age</th>
+            <th>Address</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for user in users %}
+          <tr>
+            <td>
+              {% if user.image %}
+                <img src="{{ user.image.url }}" alt="User Image" class="user-img">
+              {% else %}
+                <span class="text-muted">No image</span>
+              {% endif %}
+            </td>
+            <td>{{ user.user.username }}</td>
+            <td>{{ user.user.first_name }} {{ user.user.last_name }}</td>
+            <td>{{ user.user.email }}</td>
+            <td>{{ user.phone_number }}</td>
+            <td>{{ user.age }}</td>
+            <td>{{ user.address }}</td>
+            <td>
+              {% comment %} <a href="{% url 'edit_user' user.id %}" class="btn btn-sm btn-warning mb-1">Edit</a> {% endcomment %}
+              <a href="{% url 'delete_user' user.id %}" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure?')">Delete</a>
+            </td>
+          </tr>
+          {% empty %}
+          <tr>
+            <td colspan="8" class="text-center">No users found.</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p class="mb-0">&copy; {{ year|default:"2025" }} Library System. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
